@@ -85,3 +85,11 @@ for the jackknife and the base-year credit channel:
 \input{crown_panel/mechanisms/credit_baseyear_gdp_triple}
 \input{crown_panel/mechanisms/credit_baseyear_pop_triple}
 ```
+
+for the growth counterfactual (cost-effectiveness and benefit/cost of the growth effect), upload `cost_benefit_growth/` and add:
+
+```latex
+\input{cost_benefit_growth/growth_cost_benefit}
+\input{cost_benefit_growth/growth_breakeven_figure}
+```
+(`analysis/counterfactual_epi/growth_cost_benefit.R`, Anthony)
