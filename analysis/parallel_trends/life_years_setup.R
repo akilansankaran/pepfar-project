@@ -63,7 +63,7 @@ outcome_cfg <- list(
                        rate_tex = "deaths per 1,000 people (crude death rate)",
                        scale = 1e3, denom = "pop", sex = "Total", age = 35,
                        ages_alt = c(25, 45), le_note = "remaining life expectancy (both sexes)",
-                       break_year = NA, share_col = NA)
+                       break_year = 2004, share_col = NA)  # PEPFAR's start; within 0.004% of the best fit (2005)
 )
 
 main_break <- function(y) {
