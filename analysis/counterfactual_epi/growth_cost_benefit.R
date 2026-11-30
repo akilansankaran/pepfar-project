@@ -17,7 +17,7 @@
 # standard error (0.726), effect persisting to 2022. The six largest PEPFAR economies (China,
 # India, Brazil, Russia, Mexico, Indonesia) are excluded: the coefficient is an unweighted
 # average across countries, and applied to their GDP, where PEPFAR was a negligible share of the
-# economy, it would dominate every total. They are included in Panel B.
+# economy, it would dominate every total. They are included in the last row of Panel A.
 #
 # Panel A, by World Bank income group in 2003 (before PEPFAR; high income grouped with
 #   upper-middle): PEPFAR $, GDP gain with 95% CI, GDP gain per person in 2022, break-even
@@ -26,8 +26,7 @@
 #   regressions do not estimate group-specific effects.
 # Panel B, alternative assumptions: other estimates of beta, an effect that stops accumulating
 #   after 2013 (KFF finds the growth gap concentrated in 2004-13), 0% and 5% discounting,
-#   doubled PEPFAR cost (only about half of PEPFAR's HIV budget is booked to a country), all 90
-#   recipients, the 15 high-HIV recipients (2003 prevalence >= 5%), and COP countries.
+#   doubled PEPFAR cost (only about half of PEPFAR's HIV budget is booked to a country), the 15 high-HIV recipients (2003 prevalence >= 5%), and COP countries.
 # Figure: each country's break-even growth effect against the estimated effect.
 #
 # Run from the repository root:  Rscript analysis/counterfactual_epi/growth_cost_benefit.R
@@ -79,8 +78,8 @@ lo <- beta_main - 1.96 * beta_se; hi <- beta_main + 1.96 * beta_se
 
 # ---- Panel A: by income group ----
 groups_A <- c(lapply(names(grp_lab), \(g) unique(base$iso3c[base$grp == g & base$iso3c %in% main_set])),
-              list(main_set))
-names(groups_A) <- c(grp_lab, "All recipients (excl. six largest)")
+              list(main_set, unique(base$iso3c)))
+names(groups_A) <- c(grp_lab, "All recipients (excl. six largest)", "All 90 recipients (incl. six largest)")
 A <- bind_rows(lapply(names(groups_A), \(nm) {
   cs <- groups_A[[nm]]
   t  <- totals(cs, beta_main)
@@ -100,8 +99,7 @@ alt <- list(
   list("5\\% discount rate",                                        main_set, 1.609, 0.05, FALSE, 1),
   list("PEPFAR cost doubled (unattributed spending)",               main_set, 1.609, 0.03, FALSE, 2),
   list("15 high-HIV recipients (prevalence $\\geq$ 5\\%)",          high_hiv, 1.609, 0.03, FALSE, 1),
-  list("COP countries, $\\beta = 2.06$ (COP estimate)",                   setdiff(cop, giants), 2.063, 0.03, FALSE, 1),
-  list("All 90 recipients, incl.\\ six largest",                    unique(base$iso3c), 1.609, 0.03, FALSE, 1))
+  list("COP countries, $\\beta = 2.06$ (COP estimate)",                   setdiff(cop, giants), 2.063, 0.03, FALSE, 1))
 B <- bind_rows(lapply(alt, \(a) {
   t <- totals(a[[2]], a[[3]], a[[4]], a[[5]], a[[6]])
   tibble(panel = "B", row = a[[1]], t, breakeven_pp = breakeven(a[[2]], a[[4]], a[[5]], a[[6]]),
@@ -146,7 +144,7 @@ write_tex_table(
     "Benefit/cost: GDP gain / PEPFAR \\$. Income group as of 2003 (World Bank historical",
     "classification), high income grouped with upper-middle; the same $\\beta$ is applied to every",
     "group. The six largest PEPFAR economies (China, India, Brazil, Russia, Mexico, Indonesia) are",
-    "excluded except in the last row of Panel B, because the coefficient is an unweighted average",
+    "excluded except in the last row of Panel A, because the coefficient is an unweighted average",
     "across countries and PEPFAR was a negligible share of their economies. Only about half of",
     "PEPFAR's HIV budget is booked to a study country; the doubled-cost row allows for the rest.",
     "These figures value an association as if it were causal: parallel trends fail for growth and",
